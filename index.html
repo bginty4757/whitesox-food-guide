@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Best Food at Guaranteed Rate Field | Chicago White Sox</title>
+  <meta name="description" content="The ultimate ranked guide to the best food at Guaranteed Rate Field, home of the Chicago White Sox.">
+  <style>
+    :root {
+      --black:   #000000;
+      --white:   #ffffff;
+      --sox-red: #C4162D;
+      --sox-dark:#1a1a1a;
+      --gold:    #D4AF37;
+      --silver:  #C0C0C0;
+      --bronze:  #CD7F32;
+      --surface: #111111;
+      --card:    #1c1c1c;
+      --border:  #2a2a2a;
+      --muted:   #888888;
+      --text:    #e8e8e8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--black);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(160deg, #0d0d0d 0%, #1a0005 50%, #0d0d0d 100%);
+      border-bottom: 2px solid var(--sox-red);
+      padding: 60px 20px 50px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(196,22,45,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-logo {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.8rem, 5vw, 3.2rem);
+      font-weight: 900;
+      letter-spacing: -1px;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 span { color: var(--sox-red); }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto 20px;
+    }
+
+    .hero-meta {
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+      background: rgba(196,22,45,0.12);
+      border: 1px solid rgba(196,22,45,0.3);
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-size: 0.8rem;
+      color: #e08090;
+      font-weight: 600;
+    }
+
+    /* ── LAYOUT ── */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* ── SECTION HEADERS ── */
+    .section-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--sox-red);
+      margin: 48px 0 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── RANK BADGE ── */
+    .rank {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .rank-1  { background: var(--gold);   color: #000; }
+    .rank-2  { background: var(--silver); color: #000; }
+    .rank-3  { background: var(--bronze); color: #fff; }
+    .rank-n  { background: var(--border); color: var(--muted); }
+
+    /* ── FOOD CARD ── */
+    .food-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 12px;
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 16px;
+      align-items: start;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+
+    .food-card:hover {
+      border-color: rgba(196,22,45,0.4);
+      transform: translateY(-1px);
+    }
+
+    .food-card.top-3 {
+      border-color: rgba(212,175,55,0.3);
+      background: linear-gradient(135deg, #1e1a0e 0%, #1c1c1c 100%);
+    }
+
+    .food-card.top-3:hover { border-color: rgba(212,175,55,0.6); }
+
+    .card-body {}
+
+    .card-header {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+
+    .card-name {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--white);
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 2px;
+    }
+
+    .tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.3px;
+    }
+
+    .tag-signature { background: rgba(196,22,45,0.2); color: #f08090; border: 1px solid rgba(196,22,45,0.3); }
+    .tag-classic   { background: rgba(255,255,255,0.07); color: #aaa; border: 1px solid #333; }
+    .tag-popular   { background: rgba(255,165,0,0.12); color: #ffa040; border: 1px solid rgba(255,165,0,0.25); }
+    .tag-local     { background: rgba(0,200,100,0.1); color: #40c080; border: 1px solid rgba(0,200,100,0.2); }
+    .tag-new       { background: rgba(100,149,237,0.15); color: #88aaff; border: 1px solid rgba(100,149,237,0.3); }
+    .tag-veggie    { background: rgba(100,200,100,0.1); color: #80d880; border: 1px solid rgba(100,200,100,0.2); }
+
+    .card-desc {
+      font-size: 0.9rem;
+      color: #b0b0b0;
+      margin: 8px 0 10px;
+    }
+
+    .card-footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .card-footer span {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .card-footer .price { color: #80e880; font-weight: 700; }
+    .card-footer .loc   { color: #aac8ff; }
+
+    /* ── STARS ── */
+    .stars { color: #f5c518; font-size: 0.85rem; letter-spacing: -1px; }
+
+    /* ── TIP BOX ── */
+    .tip-box {
+      background: rgba(196,22,45,0.08);
+      border: 1px solid rgba(196,22,45,0.25);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin: 40px 0;
+      font-size: 0.88rem;
+      color: #c8c8c8;
+    }
+
+    .tip-box strong { color: var(--sox-red); }
+
+    .tip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .tip-item {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .tip-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+
+    /* ── MAP SECTION ── */
+    .zone-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin: 0 0 40px;
+    }
+
+    .zone-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    .zone-name {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .zone-items {
+      list-style: none;
+      font-size: 0.82rem;
+      color: #aaa;
+      line-height: 1.8;
+    }
+
+    .zone-items li::before { content: '→ '; color: var(--sox-red); }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 60px;
+      padding: 30px 20px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #555;
+    }
+
+    footer a { color: #666; text-decoration: none; }
+    footer a:hover { color: var(--sox-red); }
+
+    @media (max-width: 560px) {
+      .food-card { grid-template-columns: 32px 1fr; gap: 12px; padding: 16px; }
+      .card-name { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── HERO ── -->
+<div class="hero">
+  <div class="hero-logo">⚾</div>
+  <h1>Best Food at <span>Guaranteed Rate Field</span></h1>
+  <p class="hero-sub">The definitive ranked guide to the most popular, most delicious bites at the home of the Chicago White Sox.</p>
+  <div class="hero-meta">📍 333 W 35th St, Chicago, IL · Updated 2025</div>
+</div>
+
+<div class="container">
+
+  <!-- ── TOP PICKS ── -->
+  <div class="section-title">🏆 Top Picks — Don't Miss These</div>
+
+  <!-- #1 -->
+  <div class="food-card top-3">
+    <div class="rank rank-1">1</div>
+    <div class="card-body">
+      <div class="card-header">
+        <span class="card-name">Jibarito Sandwich</span>
+        <div class="stars">★★★★★</div>
+      </div>
+      <div class="card-tags">
+        <span class="tag tag-signature">⚾ Signature</span>
+        <span class="tag tag-local">🌆 Chicago Original</span>
+        <span class="tag tag-popular">🔥 Most Talked About</span>
+      </div>
+      <p class="card-desc">The undisputed crown jewel of Guaranteed Rate Field. Crispy fried green plantains replace bread in this Puerto Rican-Chicago fusion sandwich, loaded with seasoned chicken (or steak), melted Swiss cheese, garlic-herb mayo, lettuce, tomato, and onion. Juicy, crispy, and completely unlike anything you'll find at another stadium. ESPN named it one of the best stadium foods in all of baseball.</p>
+      <div class="card-footer">
+        <span class="price">💵 ~$14–16</span>
+        <span class="loc">📍 Section 160 Concourse; left field concourse stands</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- #2 -->
+  <div class="food-card top-3">
+    <div class="rank rank-2">2</div>
+    <div class="card-body">
+      <div class="card-header">
+        <span class="card-name">Chicago-Style Hot Dog</span>
+        <div class="stars">★★★★★</div>
+      </div>
+      <div class="card-tags">
+        <span class="tag tag-classic">⭐ Classic</span>
+        <span class="tag tag-popular">🔥 Most Popular</span>
+        <span class="tag tag-local">🌆 Chicago Must-Have</span>
+      </div>
+      <p class="card-desc">A religious experience. An all-beef Vienna Beef frankfurter in a poppy-seed bun, "dragged through the garden" with yellow mustard, bright green relish, chopped white onion, fresh tomato wedges, a dill pickle spear, sport peppers, and a dash of celery salt. Absolutely no ketchup. This is the authentic Chicago version — done right at GRF. The most ordered item in the stadium.</p>
+      <div class="card-footer">
+        <span class="price">💵 ~$7–9</span>
+        <span class="loc">📍 Multiple stands throughout all levels</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- #3 -->
+  <div class="food-card top-3">
+    <div class="rank rank-3">3</div>
+    <div class="card-body">
+      <div class="card-header">
+        <span class="card-name">Elote (Mexican Street Corn)</span>
+        <div class="stars">★★★★★</div>
+      </div>
+      <div class="card-tags">
+        <span class="tag tag-signature">⚾ Signature</span>
+        <span class="tag tag-local">🌆 South Side Favorite</span>
+        <span class="tag tag-popular">🔥 Fan Favorite</span>
+      </div>
+      <p class="card-desc">Authentic elote reflecting the vibrant Mexican-American culture of Chicago's South Side. Roasted corn on the cob slathered with creamy mayo, cotija cheese, chili powder, lime, and cilantro. Also served in cup form (elote en vaso) for easier eating in your seat. Sweet, smoky, creamy, spicy — it hits all the notes. A uniquely Chicago stadium experience you can't get anywhere else in the MLB.</p>
+      <div class="card-footer">
+        <span class="price">💵 ~$8–10</span>
+        <span class="loc">📍 Left field concourse; Section 108 area; Latin-inspired stands</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── HIGHLY RECOMMENDED ── -->
+  <div class="section-title">⭐ Highly Recommended</div>
+
+  <!-- #4 -->
+  <div class="food-card">
+    <div class="rank rank-n">4</div>
+    <div class="card-body">
+      <div class="card-header">
+        <span class="card-name">Italian Beef Sandwich</span>
+        <div class="stars">★★★★½</div>
+      </div>
+      <div class="card-tags">
+        <span class="tag tag-classic">⭐ Classic</span>
+        <span class="tag tag-local">🌆 Chicago Icon</span>
+      </div>
+      <p class="card-desc">Thinly sliced seasoned beef piled high on a chewy Italian roll, doused in savory beef au jus (get it "dipped" or "wet" for the full experience). Topped with sweet green peppers or fiery giardiniera. The other great Chicago sandwich, rivaling the hot dog for the city's heart. Born in Chicago, best enjoyed at a Sox game.</p>
+      <div class="card-footer">
+        <span class="price">💵 ~$13–15</span>
+        <span class="loc">📍 Sections 160 & 532; lower concourse stands</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- #5 -->
+  <div class="food-card">
+    <div class="rank rank-n">5</div>
+    <div class="card-body">
+      <div class="card-header">
+        <span class="card-name">Birria Tacos</span>
+        <div class="stars">★★★★½</div>
+      </div>
+      <div class="card-tags">
+        <span class="tag tag-signature">⚾ Signature</span>
+        <span class="tag tag-local">🌆 South Side Culture</span>
+        <span class="tag tag-popular">🔥 Trending</span>
+      </div>
+      <p class="card-desc">Slow-braised beef or goat birria stuffed into crispy quesatacos (tortillas dipped in consommé and griddled until golden), served with a rich cup of dipping consommé, diced onion, and cilantro. Guaranteed Rate Field has been praised for keeping this authentic rather than a watered-down version. Among the best birria tacos in any stadium in America.</p>
+      <div class="card-footer">
+        <span class="price">💵 ~$14–17 (2 tacos)</span>
+        <span class="loc">📍 Left field concourse; Latin food stands near Sections 105–110</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- #6 -->
+  <div class="food-card">
+    <div class="rank rank-n">6</div>
+    <div class="card-body">
+      <div class="card-header">
+        <span class="card-name">Sox Nachos (Scout Seats)</span>
+        <div class="stars">★★★★½</div>
+      </div>
+      <div class="card-tags">
+        <span class="tag tag-signature">⚾ Signature</span>
+        <span class="tag tag-popular">🔥 Shareable</span>
+      </div>
+      <p class="card-desc">A loaded nacho platter exclusive to the Scout Seats section. Tortilla chips piled with your choice of toppings — queso, jalapeños, sour cream, guacamole, pico de gallo, and seasoned meat. The generous portions make them ideal for sharing between two people. A guaranteed crowd-pleaser.</p>
+      <div class="card-footer">
+        <span class="price">💵 ~$16–20</span>
+        <span class="loc">📍 Scout Seats exclusive stand (first base side, lower level)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- #7 -->
+  <div class="food-card">
+    <div class="rank rank-n">7</div>
+    <div class="card-body">
+      <div class="card-header">
+        <span class="card-name">Chicago Italian Sausage</span>
+        <div class="stars">★★★★</div>
+      </div>
+      <div class="card-tags">
+        <span class="tag tag-classic">⭐ Classic</span>
+        <span class="tag tag-popular">🔥 Best-Seller</span>
+      </div>
+      <p class="card-desc">A thick, coarse-ground Italian sausage link — garlicky, fennel-forward, and snappy — served on a hoagie roll with grilled green peppers and onions. The perfect companion to a cold beer on a warm summer night. Reddit fans consistently rank this among the top three things to get at GRF. Get it with giardiniera for a fiery kick.</p>
+      <div class="card-footer">
+        <span class="price">💵 ~$10–13</span>
+        <span class="loc">📍 Multiple stands; lower and upper concourses throughout</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- #8 -->
+  <div class="food-card">
+    <div class="rank rank-n">8</div>
+    <div class="card-body">
+      <div class="card-header">
+        <span class="card-name">Loaded Fries</span>
+        <div class="stars">★★★★</div>
+      </div>
+      <div class="card-tags">
+        <span class="tag tag-popular">🔥 Fan Favorite</span>
+      </div>
+      <p class="card-desc">Thick-cut stadium fries smothered in melted cheese sauce, bacon bits, jalapeños, sour cream, and green onions. Available in multiple variations including "Carne Asada Fries" with seasoned steak. The portion size is massive and works perfectly as a shared appetizer before your main. Crispy on the outside, fluffy inside.</p>
+      <div class="card-footer">
+        <span class="price">💵 ~$12–15</span>
+        <span class="loc">📍 Right and left field concourse stands; multiple locations</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SOLID CHOICES ── -->
+  <div class="section-title">🍺 Solid Choices</div>
+
+  <!-- #9 -->
+  <div class="food-card">
+    <div class="rank rank-n">9</div>
+    <div class="card-body">
+      <div class="card-header">
+        <span class="card-name">Tamales</span>
+        <div class="stars">★★★★</div>
+      </div>
+      <div class="card-tags">
+        <span class="tag tag-local">🌆 South Side Staple</span>
+        <span class="tag tag-signature">⚾ Unique to GRF</span>
+      </div>
+      <p class="card-desc">Masa corn dough stuffed with slow-cooked pork or chicken in red or green chile sauce, wrapped in corn husks and steamed to perfection. Reflecting the deep Mexican heritage of Chicago's South Side, these are genuinely authentic and uncommonly good for a stadium setting. Served with salsa verde and crema.</p>
+      <div class="card-footer">
+        <span class="price">💵 ~$10–12</span>
+        <span class="loc">📍 Left field concourse; Latin food area near Sections 105–110</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- #10 -->
+  <div class="food-card">
+    <div class="rank rank-n">10</div>
+    <div class="card-body">
+      <div class="card-header">
+        <span class="card-name">Paleta (Mexican Ice Pop)</span>
+        <div class="stars">★★★★</div>
+      </div>
+      <div class="card-tags">
+        <span class="tag tag-local">🌆 South Side Culture</span>
+        <span class="tag tag-veggie">🌿 Refreshing</span>
+      </div>
+      <p class="card-desc">Hand-crafted Mexican fruit or cream ice pops — a beloved South Side tradition. Flavors rotate but typically include mango-chile, tamarind, strawberry-cream, coconut, and guava. A refreshing treat on a hot Chicago summer afternoon that perfectly captures the neighborhood culture around the ballpark. Much more interesting than typical stadium ice cream.</p>
+      <div class="card-footer">
+        <span class="price">💵 ~$6–8</span>
+        <span class="loc">📍 Left field concourse; roaming vendors in lower sections</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- #11 -->
+  <div class="food-card">
+    <div class="rank rank-n">11</div>
+    <div class="card-body">
+      <div class="card-header">
+        <span class="card-name">Char-Grilled Burger</span>
+        <div class="stars">★★★½</div>
+      </div>
+      <div class="card-tags">
+        <span class="tag tag-classic">⭐ Classic</span>
+      </div>
+      <p class="card-desc">A thick, flame-grilled beef patty on a brioche bun with standard toppings — lettuce, tomato, onion, pickles, and condiments. Several varieties available including a bacon-cheese version. Better than average stadium burger with actual char flavor. A reliable option if you want something familiar.</p>
+      <div class="card-footer">
+        <span class="price">💵 ~$13–16</span>
+        <span class="loc">📍 Sections 128, 535; multiple concourse stands</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- #12 -->
+  <div class="food-card">
+    <div class="rank rank-n">12</div>
+    <div class="card-body">
+      <div class="card-header">
+        <span class="card-name">Craft Brats & Specialty Sausages</span>
+        <div class="stars">★★★½</div>
+      </div>
+      <div class="card-tags">
+        <span class="tag tag-classic">⭐ Classic</span>
+        <span class="tag tag-popular">🔥 Popular</span>
+      </div>
+      <p class="card-desc">Beyond the Italian sausage, GRF offers a rotation of specialty brats — cheddar-stuffed, beer brat, and jalapeño-cheddar varieties. Grilled to order and served with stadium mustard, kraut, or peppers. A great alternative to the standard hot dog when you want something heartier.</p>
+      <div class="card-footer">
+        <span class="price">💵 ~$11–14</span>
+        <span class="loc">📍 Brat stands near Sections 154, 531</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- #13 -->
+  <div class="food-card">
+    <div class="rank rank-n">13</div>
+    <div class="card-body">
+      <div class="card-header">
+        <span class="card-name">Garlic Fries</span>
+        <div class="stars">★★★½</div>
+      </div>
+      <div class="card-tags">
+        <span class="tag tag-veggie">🌿 Vegetarian</span>
+        <span class="tag tag-popular">🔥 Popular</span>
+      </div>
+      <p class="card-desc">Crispy fries tossed in roasted garlic, butter, parsley, and parmesan. A stadium staple done well here. The generous garlic coating is fragrant and punchy. A good lighter option compared to the loaded varieties. Fair warning: you will smell like garlic for the rest of the game.</p>
+      <div class="card-footer">
+        <span class="price">💵 ~$9–11</span>
+        <span class="loc">📍 Multiple concourse locations; widely available</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SWEET TREATS ── -->
+  <div class="section-title">🍭 Sweet Treats & Drinks</div>
+
+  <!-- #14 -->
+  <div class="food-card">
+    <div class="rank rank-n">14</div>
+    <div class="card-body">
+      <div class="card-header">
+        <span class="card-name">Churros with Chocolate Dipping Sauce</span>
+        <div class="stars">★★★★</div>
+      </div>
+      <div class="card-tags">
+        <span class="tag tag-local">🌆 South Side Flavor</span>
+        <span class="tag tag-popular">🔥 Popular</span>
+      </div>
+      <p class="card-desc">Freshly fried churros dusted in cinnamon sugar, served hot with a cup of warm chocolate dipping sauce. Crispy outside, pillowy inside. A natural accompaniment to the stadium's Latin food offerings. Best eaten fresh — order them piping hot.</p>
+      <div class="card-footer">
+        <span class="price">💵 ~$8–10</span>
+        <span class="loc">📍 Left field concourse dessert stands; near the Latin food area</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- #15 -->
+  <div class="food-card">
+    <div class="rank rank-n">15</div>
+    <div class="card-body">
+      <div class="card-header">
+        <span class="card-name">Dippin' Dots & Soft Serve</span>
+        <div class="stars">★★★</div>
+      </div>
+      <div class="card-tags">
+        <span class="tag tag-classic">⭐ Classic</span>
+      </div>
+      <p class="card-desc">The stadium classic. Dippin' Dots in several flavors (cookies &amp; cream, chocolate, banana split), plus soft-serve swirl cones. A staple for kids and great on a hot summer afternoon. Nothing groundbreaking, but reliable and refreshing.</p>
+      <div class="card-footer">
+        <span class="price">💵 ~$6–9</span>
+        <span class="loc">📍 Dessert carts throughout; multiple concourse kiosks</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- #16 -->
+  <div class="food-card">
+    <div class="rank rank-n">16</div>
+    <div class="card-body">
+      <div class="card-header">
+        <span class="card-name">Craft Beer Selection</span>
+        <div class="stars">★★★★</div>
+      </div>
+      <div class="card-tags">
+        <span class="tag tag-popular">🔥 Popular</span>
+        <span class="tag tag-local">🌆 Local Breweries</span>
+      </div>
+      <p class="card-desc">GRF has stepped up its craft beer game significantly. Rotating taps feature Chicago and Midwest craft options including Revolution Brewing, Goose Island, and Half Acre. The stadium also pours local favorites like Old Style and Miller Lite for the traditionalists. The Craft Beer Garden (left field) is the spot for the best selection.</p>
+      <div class="card-footer">
+        <span class="price">💵 ~$10–15</span>
+        <span class="loc">📍 Craft Beer Garden (left field); beer stands on all levels</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── STADIUM MAP ── -->
+  <div class="section-title">🗺️ Where to Find It — Stadium Zones</div>
+
+  <div class="zone-grid">
+    <div class="zone-card">
+      <div class="zone-name">🌮 Left Field Concourse <span style="color:var(--muted);font-weight:400;font-size:0.75rem">(Sections 105–112)</span></div>
+      <ul class="zone-items">
+        <li>Jibarito Sandwich</li>
+        <li>Birria Tacos</li>
+        <li>Elote / Elote en Vaso</li>
+        <li>Tamales</li>
+        <li>Paletas</li>
+        <li>Churros</li>
+        <li>Craft Beer Garden</li>
+      </ul>
+    </div>
+    <div class="zone-card">
+      <div class="zone-name">🌭 Lower Concourse <span style="color:var(--muted);font-weight:400;font-size:0.75rem">(Sections 128–164)</span></div>
+      <ul class="zone-items">
+        <li>Chicago-Style Hot Dogs</li>
+        <li>Italian Beef Sandwich</li>
+        <li>Italian Sausage</li>
+        <li>Char-Grilled Burgers</li>
+        <li>Garlic Fries</li>
+        <li>Standard concessions</li>
+      </ul>
+    </div>
+    <div class="zone-card">
+      <div class="zone-name">🏟️ Scout Seats <span style="color:var(--muted);font-weight:400;font-size:0.75rem">(First base side)</span></div>
+      <ul class="zone-items">
+        <li>Sox Nachos (exclusive)</li>
+        <li>Premium cocktails</li>
+        <li>Specialty drinks</li>
+      </ul>
+    </div>
+    <div class="zone-card">
+      <div class="zone-name">🍺 Upper Concourse <span style="color:var(--muted);font-weight:400;font-size:0.75rem">(500 Level)</span></div>
+      <ul class="zone-items">
+        <li>Chicago-Style Hot Dogs</li>
+        <li>Brats & Specialty Sausages</li>
+        <li>Loaded Fries</li>
+        <li>Italian Beef</li>
+        <li>Beer & soft drinks</li>
+        <li>Dippin' Dots kiosks</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ── PRO TIPS ── -->
+  <div class="tip-box">
+    <strong>⚾ Pro Tips from White Sox Fans</strong>
+    <div class="tip-grid" style="margin-top:14px">
+      <div class="tip-item">
+        <span class="tip-icon">🏃</span>
+        <span>Head to the left field concourse <strong>before gates fill up</strong> — the Latin food stands have the longest lines.</span>
+      </div>
+      <div class="tip-item">
+        <span class="tip-icon">🌮</span>
+        <span>The Jibarito and Birria Tacos are <strong>unique to GRF</strong> — you have to try at least one.</span>
+      </div>
+      <div class="tip-item">
+        <span class="tip-icon">🌽</span>
+        <span>Get the <strong>elote en vaso</strong> (cup) instead of on the cob — much easier to eat during the game.</span>
+      </div>
+      <div class="tip-item">
+        <span class="tip-icon">🌭</span>
+        <span>There is <strong>no ketchup</strong> on a Chicago dog. Don't ask. Just trust the process.</span>
+      </div>
+      <div class="tip-item">
+        <span class="tip-icon">💳</span>
+        <span>The stadium is <strong>mostly cashless</strong> — bring a card or use the ATMs near the main gates.</span>
+      </div>
+      <div class="tip-item">
+        <span class="tip-icon">🕐</span>
+        <span>Arrive <strong>30 minutes early</strong> to beat lines at popular stands. Lines grow fast after first pitch.</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <p>Best Food at Guaranteed Rate Field · Chicago White Sox · 333 W 35th St, Chicago, IL 60616</p>
+  <p style="margin-top:6px">Prices approximate and subject to change each season. Information current as of 2025.</p>
+</footer>
+
+</body>
+</html>
